@@ -112,7 +112,7 @@
 ### 1.4. 게시글 목록 조회
 
 #### 엔드포인트
-`GET /api/posts/[userId]`
+`GET /api/post/read/[userId]`
 
 #### 설명
 특정 사용자의 게시글 목록을 페이지네이션하여 조회합니다.
@@ -163,7 +163,7 @@
 ### 1.5. 게시글 검색
 
 #### 엔드포인트
-`GET /api/posts/search`
+`GET /api/post/search`
 
 #### 설명
 게시글을 검색하고 필터링합니다.
@@ -202,10 +202,10 @@
 ### 1.6. 게시글 상세 조회
 
 #### 엔드포인트
-`GET /api/post/[postId]`
+`GET /api/post/search/[postId]`
 
 #### 설명
-특정 게시글의 상세 정보를 조회합니다.
+특정 게시글의 ID로 게시글을 조회하는 API입니다.
 
 #### 요청
 - **Headers**
