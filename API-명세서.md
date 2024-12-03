@@ -489,7 +489,7 @@ userId: string    // 조회할 사용자의 ID
 ```
 
 #### 필터링 조건
-- `isDeleted === false`인 게시글만 조회
+- `isDeleted === false` 혹은 `isPrivate === false`인 게시글만 조회
 - 비인증 사용자: 공개 게시글만 조회 가능
 - 인증 사용자: 자신의 게시글인 경우 비공개 게시글도 조회 가능
 
