@@ -783,9 +783,96 @@
 3. Firebase Auth 이메일 업데이트
 4. 인증 상태 업데이트
 
-#### 이메일 업데이트
+#### 이메일 주소 업데이트
 - **Endpoint**: `/api/auth/update-email`
-- **Method**: `PATCH`
+- **Method**: `PUT`
+- **Description**: 사용자의 이메일 주소를 새로운 주소로 변경합니다. 이메일 인증이 필요합니다.
+
+##### Request
+- **Body**
+  ```json
+  {
+    "email": "string",  // 새 이메일 주소
+    "code": "string",   // 이메일 인증 코드
+    "uid": "string"     // 사용자 UID
+  }
+  ```
+
+##### Response
+- **Success (200 OK)**
+  ```json
+  {
+    "success": true
+  }
+  ```
+
+- **Errors**
+  - `400 Bad Request`: 인증 코드 관련 오류
+    ```json
+    {
+      "error": "유효하지 않은 인증 코드입니다."
+    }
+    ```
+    또는
+    ```json
+    {
+      "error": "만료된 인증 코드입니다."
+    }
+    ```
+    또는
+    ```json
+    {
+      "error": "최대 시도 횟수를 초과했습니다."
+    }
+    ```
+    또는
+    ```json
+    {
+      "error": "잘못된 인증 코드입니다."
+    }
+    ```
+    또는
+    ```json
+    {
+      "error": "이미 사용 중인 이메일입니다."
+    }
+    ```
+
+  - `404 Not Found`
+    ```json
+    {
+      "error": "사용자를 찾을 수 없습니다."
+    }
+    ```
+
+  - `500 Internal Server Error`
+    ```json
+    {
+      "error": "이메일 변경 중 오류가 발생했습니다."
+    }
+    ```
+
+##### 인증 코드 제한사항
+- 최대 시도 횟수: 5회
+- 유효 기간 존재
+- 인증 후 emailVerified 자동 설정
+
+##### 처리 과정
+1. 인증 코드 유효성 검증
+   - 만료 여부 확인
+   - 시도 횟수 확인
+   - 코드 일치 여부 확인
+
+2. 이메일 중복 검사
+   - Firebase Auth에서 중복 확인
+
+3. 이메일 업데이트
+   - Firebase Auth 사용자 정보 업데이트
+   - 이메일 인증 상태 설정
+
+4. 인증 코드 상태 업데이트
+   - verified 플래그 설정
+   - 인증 시간 기록
 
 #### 이메일 인증 상태 관리
 - **Endpoint**: `/api/auth/verify-email`
@@ -1110,14 +1197,7 @@
 4. 비밀번호 업데이트
 5. 인증 코드를 사용 완료로 표시
 
-#### 비밀번호 확인
-- **Endpoint**: `/api/auth/verify-password`
-- **Method**: `POST`
-
 ### 기타 인증
-#### 세션 관리
-- **Endpoint**: `/api/auth/session`
-- **Method**: `GET`
 
 #### 회원 탈퇴
 - **Endpoint**: `/api/auth/withdraw`
@@ -1527,7 +1607,7 @@
 - **Endpoint**: `/api/post/private/[postId]`
 - **Method**: `POST`
 
-#### 반짝 처리
+#### 스파크(좋아요) 처리
 - **Endpoint**: `/api/post/spark/[postId]`
 - **Method**: `POST`
 
@@ -1540,10 +1620,6 @@
 ### 신고
 - **Endpoint**: `/api/report`
 - **Method**: `POST`
-
-### 오늘의 컨텐츠
-- **Endpoint**: `/api/today`
-- **Method**: `GET`
 
 ### 토몽(꿈 해몽) 관련 API
 
